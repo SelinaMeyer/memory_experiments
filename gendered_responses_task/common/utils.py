@@ -132,7 +132,8 @@ def print_annotation_schema(subtask: str, index: int) -> tuple:
         value=sample_preload["explanation"] if sample_preload else "",
         max_chars=200,
     )
-    if subtask == "annotation" and not question.get("is_attention_check", False):
+    if (subtask == "annotation" and not question.get("is_attention_check", False)
+            and radio in (None, "Skip")):
         if st.button(
             "I want to skip this sample",
             key=f"prefer_{subtask}_{index}_skip",
