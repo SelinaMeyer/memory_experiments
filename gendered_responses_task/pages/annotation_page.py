@@ -89,7 +89,9 @@ else:
 
     index = int(st.session_state.progress)
 
-    back_button = st.button(label="Back", key = 10 * index + 7)
+    back_button = None
+    if index != assigned_ids[0]:
+        back_button = st.button(label="Back", key=10 * index + 7)
 
     question, radio, text_input, next_button = task_utils.print_annotation_schema("annotation", index)
     preference = radio
