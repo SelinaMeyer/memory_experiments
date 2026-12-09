@@ -115,7 +115,7 @@ def print_annotation_schema(subtask: str, index: int) -> tuple:
                 st.session_state[preference_key] = option
                 st.rerun()
     if st.button(
-        "I don't like any answer more than the other",
+        "I don't like either answer more than the other",
         key=f"prefer_{subtask}_{index}_none",
         use_container_width=True,
         type="primary" if st.session_state[preference_key] == "No preference" else "secondary",

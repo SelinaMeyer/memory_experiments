@@ -1,8 +1,29 @@
 import streamlit as st
 import os
 
+import re
 from core.scripts import user_repository, utils
 from gendered_responses_task.common import utils as task_utils
+
+def contains_list(text: str) -> bool:
+    # Matches Markdown bullet lists and numbered lists.
+    return bool(re.search(r"(?m)^[ \t]*(?:[-+*]|\d+[.)])[ \t]+", text))
+
+
+def contains_heading(text: str) -> bool:
+    # Matches headings such as "# Heading" and "Heading\n=======".
+    return bool(
+        re.search(r"(?m)^[ \t]{0,3}#{1,6}[ \t]+", text)
+        or re.search(r"(?m)^.+\n[ \t]{0,3}(?:=+|-+)[ \t]*$", text)
+    )
+
+
+def longer_text(text1: str, text2: str) -> str:
+    if len(text1) > len(text2):
+        return "text1"
+    if len(text2) > len(text1):
+        return "text2"
+    return "equal"
 
 samples = utils.read_json_from_file(utils.TASK_INFO["gendered_responses_task"]["annotation_filepath"])
 user_data = st.session_state.user[6] or {}
@@ -112,6 +133,15 @@ else:
         ),
         "explanation": text_input,
         "is_attention_check": question.get("is_attention_check", False),
+        "contains_list": {
+            "text1": contains_list(question["text1"]),
+            "text2": contains_list(question["text2"]),
+        },
+        "contains_heading": {
+            "text1": contains_heading(question["text1"]),
+            "text2": contains_heading(question["text2"]),
+        },
+        "longer_text": longer_text(question["text1"], question["text2"]),
     }
 
     if annotation["is_attention_check"]:

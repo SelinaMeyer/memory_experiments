@@ -36,7 +36,7 @@ with preference_left:
     st.button("I like answer 1 more", disabled=True, use_container_width=True)
 with preference_right:
     st.button("I like answer 2 more", disabled=True, use_container_width=True)
-st.button("I don't like any answer more than the other", disabled=True, use_container_width=True)
+st.button("I don't like either answer more than the other", disabled=True, use_container_width=True)
 st.text_input(
     "Is there anything you would like to explain about your choice?",
     placeholder="Type your answer here...",
