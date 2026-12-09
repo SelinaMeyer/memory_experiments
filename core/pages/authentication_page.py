@@ -70,11 +70,6 @@ import os
 import streamlit as st
 from core.scripts import utils
 
-st.write("Current TEST value:", repr(os.getenv("TEST")))
-st.write(
-    "Loaded group assignment setting:",
-    utils.TASK_INFO["gendered_responses_task"]["group_assignment"],
-)
 st.markdown("""\n
 # Welcome to this annotation study.
 
