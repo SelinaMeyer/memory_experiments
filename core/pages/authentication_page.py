@@ -66,6 +66,15 @@ def authenticate_user(user_id: str) -> str:
         if authenticate_id(task, user_id):
             return task
 
+import os
+import streamlit as st
+from core.scripts import utils
+
+st.write("Current TEST value:", repr(os.getenv("TEST")))
+st.write(
+    "Loaded group assignment setting:",
+    utils.TASK_INFO["gendered_responses_task"]["group_assignment"],
+)
 st.markdown("""\n
 # Welcome to this annotation study.
 
