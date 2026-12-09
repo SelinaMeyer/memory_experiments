@@ -73,8 +73,8 @@ In this study, you will be asked to indicate your preference between two differe
 It is conducted by the Natural Language Understanding Research Group at the University of Technology Nuremberg, Germany.
 Please contact Selina Meyer (selina.meyer@utn.de) if you have any questions about the study.
 
-The study consists of a short qualification test, followed by the main annotation task, in which you will choose between answers for 36 questions.
-Participation will take about 45 minutes. You will be compensated for your time.
+The study consists of a short qualification test, followed by the main annotation task, in which you will choose between answers for 25 questions.
+Participation will take about 30 minutes. You will be compensated for your time.
 
 Now please enter the ID assigned to you. The task will be explained on the following pages.
 
