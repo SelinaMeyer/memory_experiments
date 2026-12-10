@@ -282,7 +282,12 @@ def assign_to_weakest_group(user_id: str, task: str):
         group_counts[group] += 1
     if task == "gendered_responses_task":
         # only assign groups where participants are still missing
-        group_counts
+        eligible_groups = {5, 10, 14, 21}  # Replace with your group IDs.
+        group_counts = {
+            group: count
+            for group, count in group_counts.items()
+            if group in eligible_groups
+        }
     weakest_group = min(group_counts, key = group_counts.get)
 
     if task == "eval_ending_task":
