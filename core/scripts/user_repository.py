@@ -280,7 +280,9 @@ def assign_to_weakest_group(user_id: str, task: str):
         if "test" in data["prolific_id"].lower():
             continue
         group_counts[group] += 1
-
+    if task == "gendered_responses_task":
+        # only assign groups where participants are still missing
+        group_counts
     weakest_group = min(group_counts, key = group_counts.get)
 
     if task == "eval_ending_task":
